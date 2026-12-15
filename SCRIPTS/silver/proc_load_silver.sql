@@ -66,13 +66,13 @@ CASE WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
 	 WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
 	 ELSE 'n/a'
 END cst_gndr,
-TRY_CAST(created_dt AS DATE)	AS created_dt
+TRY_CAST(cst_create_date AS DATE)	AS created_dt
 FROM (
 	SELECT *,
 		ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY TRY_CAST(created_dt AS DATE) DESC) AS rn
 	FROM Bronze.crm_cust_info
 	WHERE cst_id IS NOT  NULL
-) sub WHERE rn=1;
+) sub WHERE rn = 1;
 
 
 --- TRANSFORMING AND LOADING DATA INTO SILVER.CRM_PRD_INFO
@@ -106,8 +106,8 @@ END AS prd_line,
 CAST (prd_start_dt AS DATE) AS prd_start_dt,
 
 DATEADD(DAY, -1, LEAD(TRY_CAST(prd_start_dt AS DATE)) OVER (
-	PARTITION BY SUBSTRING(key_col, 7, LEN(key_col)) ORDER BY TRY_CAST(prd_start_dt AS DATE)
-)) AS end_dt
+	PARTITION BY SUBSTRING(prd_key, 7, LEN(prd_key)) ORDER BY TRY_CAST(prd_start_dt AS DATE)
+)) AS prd_end_dt
 FROM Bronze.crm_prd_info
 
 
