@@ -23,7 +23,7 @@ GO
   
 CREATE VIEW gold.dim_customers AS 
 SELECT 
-	ROW_NUMBER() OVER (ORDER BY ci.cst_id)	AS customer_key, --- As Surrogate Key
+	ROW_NUMBER() OVER (ORDER BY ci.cst_id)	AS customer_key, -- As Surrogate Key
 	ci.cst_id 							  	AS customer_id,
 	ci.cst_key 								AS customer_number,
 	ci.cst_firstname 						AS first_name,
@@ -53,7 +53,7 @@ GO
 
 CREATE VIEW gold.dim_products  AS
 SELECT 
-	ROW_NUMBER() OVER (ORDER BY pt.prd_start_dt, pt.prd_key ) 	AS Product_key, --------------- As Surrogate Key
+	ROW_NUMBER() OVER (ORDER BY pt.prd_start_dt, pt.prd_key ) 	AS Product_key, --As Surrogate Key
 	pt.prd_id 													AS product_id,
 	pt.prd_key													AS product_number,
 	pt.prd_nm													AS product_name,
