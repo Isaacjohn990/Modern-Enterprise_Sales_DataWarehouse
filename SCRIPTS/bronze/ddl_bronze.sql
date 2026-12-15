@@ -1,4 +1,4 @@
-
+/*
 ===========================================================================
 DDL Script: Create Bronze Tables
 ===========================================================================
@@ -8,14 +8,11 @@ Scripts Purpose:
 RUN this script to re-define the DDL structure of 'bronze' Tables
 ==========================================================================
 
-	
+*/
 
-=================================
-Create Table for the bronze Layer
-=================================
-	
 IF OBJECT_ID ('Bronze.crm_cust_info', 'U') IS NOT NULL	
-DROP TABLE Bronze.crm_cust_info;
+	DROP TABLE Bronze.crm_cust_info;
+GO
 
 CREATE TABLE Bronze.crm_cust_info (
 cst_id			     INT,
@@ -26,10 +23,11 @@ cst_marital_status	 NVARCHAR(50),
 cst_gndr			 NVARCHAR(50),
 cst_create_date		 VARCHAR(50)
 );
-
+GO
 
 IF OBJECT_ID ('Bronze.crm_prd_info', 'U') IS NOT NULL	
-DROP TABLE Bronze.crm_prd_info;
+	DROP TABLE Bronze.crm_prd_info;
+GO
 
 CREATE TABLE Bronze.crm_prd_info (
 prd_id				INT,
@@ -40,10 +38,12 @@ prd_line			NVARCHAR(50),
 prd_start_dt	    VARCHAR(50),
 prd_end_dt			VARCHAR(50)
 );
+GO
 
 
 IF OBJECT_ID ('Bronze.crm_sales_info', 'U') IS NOT NULL 	
-DROP TABLE Bronze.crm_sales_info;
+	DROP TABLE Bronze.crm_sales_info;
+GO
 
 CREATE TABLE Bronze.crm_sales_info (
 sls_ord_num			NVARCHAR(50),
@@ -56,27 +56,33 @@ sls_sales			INT,
 sls_quantity	    INT,
 sls_price			INT
 );
+GO
 
-
+	
 IF OBJECT_ID ('Bronze.erp_cust_AZ12', 'U') IS NOT NULL 	
 DROP TABLE Bronze.erp_cust_AZ12;
+GO
 
 CREATE TABLE Bronze.erp_cust_AZ12 (
-cid			NVARCHAR (50),
-bdate		VARCHAR(50),
-gen			NVARCHAR (50)
+cid				NVARCHAR (50),
+bdate			VARCHAR(50),
+gen				NVARCHAR (50)
 );
-
+GO
+	
 IF OBJECT_ID ('Bronze.erp_loc_a101', 'U') IS NOT NULL 	
-DROP TABLE Bronze.erp_loc_a101;
+	DROP TABLE Bronze.erp_loc_a101;
+GO
 
 CREATE TABLE Bronze.erp_loc_a101 (
 cid			NVARCHAR (50),
 cntry		NVARCHAR (50)
 );
+GO
 
 IF OBJECT_ID ('Bronze.erp_px_cat_g1v2', 'U') IS NOT NULL 	
-DROP TABLE Bronze.erp_px_cat_g1v2;
+	DROP TABLE Bronze.erp_px_cat_g1v2;
+
 
 CREATE TABLE  Bronze.erp_px_cat_g1v2 (
 id				NVARCHAR (50),
@@ -87,9 +93,9 @@ maintenance		NVARCHAR (50)
 
 
 
-================================================================
-Creating stored procedure to load data into the bronze layer
-================================================================	
+--================================================================
+--Creating stored procedure to load data into the bronze layer
+--================================================================	
 EXEC Bronze.load_Bronze;
 GO
 CREATE OR ALTER PROCEDURE Bronze.load_Bronze
@@ -110,7 +116,7 @@ BEGIN
 
 			PRINT '>> Loading data into Bronze.crm_cust_info from cust_info.csv';
 			BULK INSERT Bronze.crm_cust_info
-			FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\cust_info.csv"
+			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
 			WITH (
 				FIRSTROW = 2,
 				FIELDTERMINATOR = ',',
@@ -126,7 +132,7 @@ BEGIN
 	
 			PRINT '>> Loading data into Bronze.crm_prd_info from prd_info.csv';
 			BULK INSERT Bronze.crm_prd_info
-			FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\prd_info.csv" 
+			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\prd_info.csv' 
 			WITH (
 				FIRSTROW = 2,
 				FIELDTERMINATOR = ',',
@@ -142,7 +148,7 @@ BEGIN
 
 			PRINT '>> Loading data into Bronze.crm_sales_info from sales_details.csv';
 			BULK INSERT Bronze.crm_sales_info
-			FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\sales_details.csv"
+			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
 			WITH (
 				FIRSTROW = 2,
 				FIELDTERMINATOR = ',',
@@ -163,7 +169,7 @@ BEGIN
 
 			PRINT '>> Loading data into Bronze.erp_cust_AZ12 from CUST_AZ12.csv';
 			BULK INSERT Bronze.erp_cust_AZ12
-			FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv"
+			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\CUST_AZ12.csv'
 			WITH (
 				FIRSTROW = 2,
 				FIELDTERMINATOR = ',',
@@ -179,7 +185,7 @@ BEGIN
 
 			PRINT '>> Loading data into Bronze.erp_loc_a101 from LOC_A101.csv';
 			BULK INSERT Bronze.erp_loc_a101
-			FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv"
+			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\LOC_A101.csv'
 			WITH (
 				FIRSTROW = 2,
 				FIELDTERMINATOR = ',',
@@ -195,7 +201,7 @@ BEGIN
 
 			PRINT '>> Loading data into Bronze.erp_px_cat_g1v2 from PX_CAT_G1V2.csv';
 			BULK INSERT Bronze.erp_px_cat_g1v2
-		FROM "C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv"
+		FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_erp\PX_CAT_G1V2.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
