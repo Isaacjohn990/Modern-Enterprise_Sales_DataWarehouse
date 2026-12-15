@@ -66,15 +66,13 @@ CASE WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
 	 WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
 	 ELSE 'n/a'
 END cst_gndr,
-
-cst_create_date
+TRY_CAST(created_dt AS DATE)	AS created_dt
 FROM (
-	SELECT 
-	*,
-	ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
+	SELECT *,
+		ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY TRY_CAST(created_dt AS DATE) DESC) AS rn
 	FROM Bronze.crm_cust_info
 	WHERE cst_id IS NOT  NULL
-)t WHERE flag_last =1;
+) sub WHERE rn=1;
 
 
 --- TRANSFORMING AND LOADING DATA INTO SILVER.CRM_PRD_INFO
@@ -100,19 +98,16 @@ prd_nm,
 ISNULL(prd_cost,0) AS prd_cost,
 CASE UPPER(TRIM (prd_line))
 	WHEN 'M' THEN 'Mountain'
-	WHEN 'R' THEN 'Rod'
+	WHEN 'R' THEN 'Road'
 	WHEN 'S' THEN 'Other Sales'
 	WHEN 'T' THEN 'Touring'
 	ELSE 'n/a'
 END AS prd_line,
 CAST (prd_start_dt AS DATE) AS prd_start_dt,
 
-DATEADD(DAY, -1, 
-            LEAD(TRY_CAST(prd_start_dt AS DATE)) 
-                 OVER (PARTITION BY prd_key 
-                       ORDER BY TRY_CAST(prd_start_dt AS DATE))
-           ) AS prd_end_dt
-
+DATEADD(DAY, -1, LEAD(TRY_CAST(prd_start_dt AS DATE)) OVER (
+	PARTITION BY SUBSTRING(key_col, 7, LEN(key_col)) ORDER BY TRY_CAST(prd_start_dt AS DATE)
+)) AS end_dt
 FROM Bronze.crm_prd_info
 
 
@@ -159,12 +154,10 @@ END AS sls_sales,
 sls_quantity,
 
 CASE 
-    WHEN sls_price IS NULL 
-    OR sls_price <= 0 
-    THEN sls_sales / NULLIF(sls_quantity, 0)
-    ELSE sls_price 
-    END AS sls_price
-
+    WHEN sls_price IS NULL OR sls_price <= 0
+		THEN CAST(sls_sales AS DECIMAL(18, 2)) / NULLIF(sls_quantity, 0)
+    ELSE sls_price
+END AS sls_price
 FROM Bronze.crm_sales_info
 
 
@@ -190,17 +183,15 @@ CASE WHEN cid LIKE 'NAS%'THEN SUBSTRING(cid,4, LEN(cid)) --- Remove 'NSA' prefix
 	 ELSE cid
 END AS updated_cid,
 
-CASE WHEN bdate > GETDATE() THEN NULL  --- Set future birthdates to NULL
-	ELSE bdate
+CASE WHEN TRY_CAST(bdate AS DATE) > GETDATE() THEN NULL
+	ELSE TRY_CAST(bdate AS DATE)
 END AS bdate,
 
-CASE WHEN UPPER(TRIM(gen)) IN ('F', 'FEMALE') THEN 'FEMALE' 
-	 WHEN UPPER(TRIM(gen)) IN ('M', 'MALE') THEN 'MALE'
+CASE WHEN UPPER(TRIM(gen)) IN ('F', 'FEMALE') THEN 'Female' 
+	 WHEN UPPER(TRIM(gen)) IN ('M', 'MALE') THEN 'Male'
 	 ELSE 'n/a'
-END AS original_gen  ---- Normalize gender values
+END AS gen
 FROM Bronze.erp_cust_AZ12;
-
-
 
 
 --- CLEANING & LOADING INTO SILVER.ERP_LOC_A101
@@ -210,7 +201,7 @@ TRUNCATE TABLE Silver.erp_loc_a101;
 PRINT '>> Inserting Data into: Silver.erp_loc_a101';
 INSERT INTO Silver.erp_loc_a101 (cid, cntry)
 SELECT 
-REPLACE (cid,'-','_') cid,
+REPLACE (cid,'-','') AS cid,
 
 CASE WHEN TRIM (cntry) = 'DE' THEN 'Germany'
 	 WHEN TRIM (cntry) IN ('US', 'USA') THEN 'United States'
@@ -241,7 +232,7 @@ PRINT '=========================================='
 	   BEGIN CATCH
 	   
 		PRINT '=========================================='
-		PRINT 'ERROR OCCURED DURING LOADING BRONZE LAYER'
+		PRINT 'ERROR OCCURED DURING LOADING SILVER LAYER'
 		PRINT 'Error Message' + ERROR_MESSAGE();
 		PRINT 'Error Message' + CAST (ERROR_NUMBER() AS NVARCHAR);
 		PRINT 'Error Message' + CAST (ERROR_STATE() AS NVARCHAR);
