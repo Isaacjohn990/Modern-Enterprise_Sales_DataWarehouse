@@ -4,9 +4,6 @@ DDL Script: Create Silver Tables (Cleaned & Standardized Version)
 ===============================================================================
 Script Purpose:
     This script creates cleaned and standardized tables in the 'silver' schema.
-    It applies data quality rules, standardization, and basic enrichment 
-    based on the patterns we've been fixing (gender, sales, order dates, etc.).
-    
     Run this after loading Bronze tables.
 ===============================================================================
 */
@@ -65,7 +62,7 @@ GO
 IF OBJECT_ID ('silver.erp_cust_AZ12', 'U') IS NOT NULL 	
 	DROP TABLE silver.erp_cust_AZ12;
 
-CREATE TABLE Silver.erp_cust_AZ12 (
+CREATE TABLE silver.erp_cust_AZ12 (
 	cid					NVARCHAR (50),
 	bdate				DATE,
 	gen					NVARCHAR (50),
