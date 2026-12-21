@@ -68,13 +68,16 @@ The warehouse follows a three-layer Medallion Architecture to progressively inge
 |   Source Systems  |       |   Bronze Layer    |       |   Silver Layer    |       |    Gold Layer     |
 |  (CRM & ERP CSVs) | ----> |  (Raw Ingestion)  | ----> | (Cleaned & Typed) | ----> |  (Star Schema)    |
 +-------------------+       +-------------------+       +-------------------+       +-------------------+
-  • cust_info.csv             • crm_cust_info             • Deduplicated keys         • dim_customers
-  • prd_info.csv              • crm_prd_info              • Parsed DATE columns       • dim_products
-  • sales_details.csv         • crm_sales_info            • Recalculated sales        • fact_sales
-  • CUST_AZ12.csv             • erp_cust_AZ12             • Standardized codes
-  • LOC_A101.csv              • erp_loc_a101              • Audit timestamps
-  • PX_CAT_G1V2.csv           • erp_px_cat_g1v2
+    - cust_info.csv             • crm_cust_info           • Deduplicated keys         • dim_customers
+    - prd_info.csv              • crm_prd_info            • Parsed DATE columns       • dim_products
+    - sales_details.csv         • crm_sales_info          • Recalculated sales        • fact_sales
+    - CUST_AZ12.csv             • erp_cust_AZ12           • Standardized codes
+    - LOC_A101.csv              • erp_loc_a101            • Audit timestamps
+    - PX_CAT_G1V2.csv           • erp_px_cat_g1v2
 ```
+### Why Medallion?
+CRM and ERP have different formats, duplicate keys, and dirty dates. 
+Bronze preserves the raw truth so we never lose data. Silver fixes it once. Gold gives BI one clean Star Schema to query. If Silver logic changes, we can rebuild from Bronze without re-ingesting.
 
 ### Layer Breakdown
 * **Bronze Layer (`SCRIPTS/bronze`):** Raw landing tables mirroring source CSV schemas (`VARCHAR` dates to prevent ingestion failures), loaded via `BULK INSERT` inside `Bronze.load_Bronze`.
@@ -115,7 +118,6 @@ Modern-Enterprise_Sales_DataWarehouse/
 ├── LICENSE
 └── README.md
 ```
-
 ---
 
 ## Key ETL Transformations & Data Quality Rules
