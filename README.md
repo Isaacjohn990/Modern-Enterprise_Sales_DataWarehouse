@@ -1,6 +1,6 @@
 # Modern Enterprise Sales Data Warehouse (SQL Server)
 
-An end-to-end enterprise Data Warehouse and ETL pipeline built with Microsoft SQL Server (T-SQL) using the Medallion Architecture (Bronze, Silver, Gold) and Star Schema dimensional modeling. This project consolidates raw CRM and ERP sales data into clean, analytics-ready fact and dimension views.
+An end-to-end enterprise Data Warehouse and ETL pipeline built with **Microsoft SQL Server (T-SQL)** using the **Medallion Architecture (Bronze, Silver, Gold)** and **Star Schema** dimensional modeling. This project consolidates raw CRM and ERP sales data into clean, analytics-ready fact and dimension views.
 
 ---
 
