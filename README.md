@@ -6,7 +6,7 @@
 
 An end-to-end enterprise Data Warehouse and ETL pipeline built with **Microsoft SQL Server (T-SQL)** using the **Medallion Architecture (Bronze, Silver, Gold)** and **Star Schema** dimensional modeling.
 
-This project consolidates consolidates messy, raw CRM and ERP sales data into one clean, analytics-ready source of truth for business reporting.
+This project consolidates messy, raw CRM and ERP sales data into one clean, analytics-ready source of truth for business reporting.
 
 ---
 ## 📊 What Business Problem Does This Solve?
@@ -75,6 +75,7 @@ The warehouse follows a three-layer Medallion Architecture to progressively inge
     - LOC_A101.csv              • erp_loc_a101            • Audit timestamps
     - PX_CAT_G1V2.csv           • erp_px_cat_g1v2
 ```
+
 ### Why Medallion?
 CRM and ERP have different formats, duplicate keys, and dirty dates. 
 Bronze preserves the raw truth so we never lose data. Silver fixes it once. Gold gives BI one clean Star Schema to query. If Silver logic changes, we can rebuild from Bronze without re-ingesting.
