@@ -18,7 +18,7 @@ CRM has sales. ERP has customers and products. Alone, neither can answer busines
 -  Dates are in different formats.
 -  Gender is missing in 25% of CRM rows.
 
----
+
 This Warehouse fixes that.
 
 **Business Questions This Answers:**
@@ -30,6 +30,9 @@ This Warehouse fixes that.
 - Which country generates the most sales?
 - Which products are discontinued but still selling?
 
+Note: 60,398 s the number of orderline items in `fact_sales`. Quantity is 1 on almost every line, which is why total quantity sold is only slightly higher.
+
+---
 
 ### 📈 Key Metrics (From Gold Layer)
 
@@ -99,6 +102,16 @@ Bronze preserves the raw truth so we never lose data. Silver fixes it once. Gold
 
 ---
 
+## Key ETL Transformations & Data Quality Rules
+
+* **Deduplication:** Removes duplicate customer records in `crm_cust_info` using `ROW_NUMBER()` partitioned by `cst_id` ordered by latest `cst_create_date`.
+* **Historical SCD Handling:** Calculates `prd_end_dt` in `crm_prd_info` using `LEAD()` window functions and filters active products (`prd_end_dt IS NULL`) for the Gold dimension.
+* **Sales Integrity:** Automatically recalculates missing, zero, or mismatched `sls_sales` (`quantity * ABS(price)`) and derives missing unit prices safely using `NULLIF`.
+* **Cross-System Standardization:** Harmonizes gender (`Female`, `Male`, `n/a`), marital status (`Married`, `Single`, `n/a`), country names (`Germany`, `United States`), and strips prefixes/hyphens (`NAS`, `-`) so CRM and ERP keys join cleanly.
+* **Validation Suite:** Includes post-load SQL checks in `TESTS/quality_checks_silver.sql` verifying primary key uniqueness, whitespace trimming, valid date ranges, and financial math accuracy.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -119,18 +132,7 @@ Modern-Enterprise_Sales_DataWarehouse/
 ├── LICENSE
 └── README.md
 ```
----
 
-## Key ETL Transformations & Data Quality Rules
-
-* **Deduplication:** Removes duplicate customer records in `crm_cust_info` using `ROW_NUMBER()` partitioned by `cst_id` ordered by latest `cst_create_date`.
-* **Historical SCD Handling:** Calculates `prd_end_dt` in `crm_prd_info` using `LEAD()` window functions and filters active products (`prd_end_dt IS NULL`) for the Gold dimension.
-* **Sales Integrity:** Automatically recalculates missing, zero, or mismatched `sls_sales` (`quantity * ABS(price)`) and derives missing unit prices safely using `NULLIF`.
-* **Cross-System Standardization:** Harmonizes gender (`Female`, `Male`, `n/a`), marital status (`Married`, `Single`, `n/a`), country names (`Germany`, `United States`), and strips prefixes/hyphens (`NAS`, `-`) so CRM and ERP keys join cleanly.
-* **Validation Suite:** Includes post-load SQL checks in `TESTS/quality_checks_silver.sql` verifying primary key uniqueness, whitespace trimming, valid date ranges, and financial math accuracy.
-
-
----
 
 ## How to Run This Project
 
