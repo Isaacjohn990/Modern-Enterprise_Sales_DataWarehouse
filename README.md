@@ -1,4 +1,4 @@
-# 🏢Modern Enterprise Sales Data Warehouse (SQL Server)
+# 🏢 Modern Enterprise Sales Data Warehouse (SQL Server)
 ### Unifying CRM + ERP into One Clean Star Schema — Medallion ETL with SCD, Key Standardization & Data Quality Checks
 
 > Unifying messy CRM + ERP sources into one clean, analytics-ready Star Schema.
@@ -23,7 +23,7 @@ This Warehouse fixes that.
 
 **Business Questions This Answers:**
 
-- What is Total Sales, Total Orders, and Total Customers?
+- What are the total Sales, total Orders, and total Customers?
 - Which product category drives the most revenue?
 - Who are our Top 10 customers by lifetime sales?
 - How do sales trend by Year / Month?
@@ -35,8 +35,8 @@ This Warehouse fixes that.
 
 | Metric | Value |
 | :--- | :--- |
-| **Total Sales** | $29356250 |
-| **Total Orders** | 60398 |
+| **Total Sales** | $29,356,250 |
+| **Total Orders** | 60,398 |
 | **Total Customers** | 18,484 |
 | **Total Products** | 295 |
 | **Total Quantity Sold** | 60,423 |
@@ -106,13 +106,13 @@ Modern-Enterprise_Sales_DataWarehouse/
 ├── DATASETS/                 # Raw CRM and ERP CSV source files
 ├── DOCS/                     # Architecture diagrams and data catalog documentation
 ├── SCRIPTS/
-│   ├── bronze/
+│   ├── Bronze/
 │   │   ├── ddl_bronze.sql        # Create raw Bronze tables
 │   │   └── proc_load_bronze.sql  # Stored procedure for BULK INSERT ingestion
-│   ├── silver/
+│   ├── Silver/
 │   │   ├── ddl_silver.sql        # Create cleaned Silver tables
 │   │   └── proc_load_silver.sql  # Stored procedure for ETL transformations
-│   └── gold/
+│   └── Gold/
 │       └── ddl_gold.sql          # Create Star Schema views for BI & analytics
 ├── TESTS/
 │   └── quality_checks_silver.sql # Automated data quality & integrity checks
