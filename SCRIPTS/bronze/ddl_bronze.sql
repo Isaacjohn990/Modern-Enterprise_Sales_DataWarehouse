@@ -1,20 +1,19 @@
 /*
-===========================================================================
+
 DDL Script: Create Bronze Tables
-===========================================================================
+
 Scripts Purpose:
     This script creates table in the 'bronze' schema, dropping existing
     tables if they already exist.
 RUN this script to re-define the DDL structure of 'bronze' Tables
-==========================================================================
 
 */
 
-IF OBJECT_ID ('Bronze.crm_cust_info', 'U') IS NOT NULL	
+IF OBJECT_ID ('bronze.crm_cust_info', 'U') IS NOT NULL	
 	DROP TABLE Bronze.crm_cust_info;
 GO
 
-CREATE TABLE Bronze.crm_cust_info (
+CREATE TABLE bronze.crm_cust_info (
 cst_id			     INT,
 cst_key				 NVARCHAR(50),
 cst_firstname		 NVARCHAR(50),
@@ -25,11 +24,11 @@ cst_create_date		 VARCHAR(50)
 );
 GO
 
-IF OBJECT_ID ('Bronze.crm_prd_info', 'U') IS NOT NULL	
-	DROP TABLE Bronze.crm_prd_info;
+IF OBJECT_ID ('bronze.crm_prd_info', 'U') IS NOT NULL	
+	DROP TABLE bronze.crm_prd_info;
 GO
 
-CREATE TABLE Bronze.crm_prd_info (
+CREATE TABLE bronze.crm_prd_info (
 prd_id				INT,
 prd_key				NVARCHAR(50),
 prd_nm			    NVARCHAR(50),
@@ -41,11 +40,11 @@ prd_end_dt			VARCHAR(50)
 GO
 
 
-IF OBJECT_ID ('Bronze.crm_sales_info', 'U') IS NOT NULL 	
-	DROP TABLE Bronze.crm_sales_info;
+IF OBJECT_ID ('bronze.crm_sales_info', 'U') IS NOT NULL 	
+	DROP TABLE bronze.crm_sales_info;
 GO
 
-CREATE TABLE Bronze.crm_sales_info (
+CREATE TABLE bronze.crm_sales_info (
 sls_ord_num			NVARCHAR(50),
 sls_prd_key			NVARCHAR(50),
 sls_cust_id			INT,
@@ -57,21 +56,20 @@ sls_quantity	    INT,
 sls_price			INT
 );
 GO
-
 	
-IF OBJECT_ID ('Bronze.erp_cust_AZ12', 'U') IS NOT NULL 	
-DROP TABLE Bronze.erp_cust_AZ12;
+IF OBJECT_ID ('bronze.erp_cust_AZ12', 'U') IS NOT NULL 	
+DROP TABLE bronze.erp_cust_AZ12;
 GO
 
-CREATE TABLE Bronze.erp_cust_AZ12 (
+CREATE TABLE bronze.erp_cust_AZ12 (
 cid				NVARCHAR (50),
 bdate			VARCHAR(50),
 gen				NVARCHAR (50)
 );
 GO
 	
-IF OBJECT_ID ('Bronze.erp_loc_a101', 'U') IS NOT NULL 	
-	DROP TABLE Bronze.erp_loc_a101;
+IF OBJECT_ID ('bronze.erp_loc_a101', 'U') IS NOT NULL 	
+	DROP TABLE bronze.erp_loc_a101;
 GO
 
 CREATE TABLE Bronze.erp_loc_a101 (
@@ -80,22 +78,47 @@ cntry		NVARCHAR (50)
 );
 GO
 
-IF OBJECT_ID ('Bronze.erp_px_cat_g1v2', 'U') IS NOT NULL 	
-	DROP TABLE Bronze.erp_px_cat_g1v2;
+IF OBJECT_ID ('bronze.erp_px_cat_g1v2', 'U') IS NOT NULL 	
+	DROP TABLE bronze.erp_px_cat_g1v2;
 
 
-CREATE TABLE  Bronze.erp_px_cat_g1v2 (
+CREATE TABLE  bronze.erp_px_cat_g1v2 (
 id				NVARCHAR (50),
 cat				NVARCHAR (50),
 subcat			NVARCHAR (50),
 maintenance		NVARCHAR (50)
 );
+GO
 
 
+/*
 
---================================================================
---Creating stored procedure to load data into the bronze layer
---================================================================	
+Stored Procedure: Load Bronze Layer (Source -> Bronze)
+
+Script Purpose:
+    This stored procedure loads data into the 'bronze' schema from external
+    CSV files. It performs a full load: truncates each table before loading.
+
+    TODO: Update the file paths below to match your local datasets folder.
+
+Usage Example:
+    EXEC bronze.load_bronze;
+
+*/
+CREATE OR ALTER PROCEDURE bronze.load_bronze
+AS
+	BEGIN
+		BEGIN TRY
+			PRINT '======================================================================';
+        	PRINT 'Loading data into the Bronze layer...';
+			PRINT '======================================================================';
+
+
+			PRINT '-----------------------------------------------------------------------';
+			PRINT'Loading CRM tables'
+			PRINT '-----------------------------------------------------------------------';
+			
+			
 EXEC Bronze.load_Bronze;
 GO
 CREATE OR ALTER PROCEDURE Bronze.load_Bronze
