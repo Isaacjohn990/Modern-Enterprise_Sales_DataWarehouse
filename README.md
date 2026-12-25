@@ -119,13 +119,13 @@ Modern-Enterprise_Sales_DataWarehouse/
 ├── DATASETS/                 # Raw CRM and ERP CSV source files
 ├── DOCS/                     # Architecture diagrams and data catalog documentation
 ├── SCRIPTS/
-│   ├── Bronze/
+│   ├── bronze/
 │   │   ├── ddl_bronze.sql        # Create raw Bronze tables
 │   │   └── proc_load_bronze.sql  # Stored procedure for BULK INSERT ingestion
-│   ├── Silver/
+│   ├── silver/
 │   │   ├── ddl_silver.sql        # Create cleaned Silver tables
 │   │   └── proc_load_silver.sql  # Stored procedure for ETL transformations
-│   └── Gold/
+│   └── gold/
 │       └── ddl_gold.sql          # Create Star Schema views for BI & analytics
 ├── TESTS/
 │   └── quality_checks_silver.sql # Automated data quality & integrity checks
@@ -148,6 +148,14 @@ Modern-Enterprise_Sales_DataWarehouse/
    6. Run `SCRIPTS/gold/ddl_gold.sql` to deploy the Star Schema views.
 
 ---
+
+## Tech Stack
+
+- **Database:** Microsoft SQL Server
+- **Language:** T-SQL
+- **Archutecture:**Medallion (Bronze, Silver, Gold)
+- **Modeling:** Star Schema, Surrogate Keys, SCD history handling
+- **ETL:** Stored Procedures, BULK INSERT, Window Function.
 
 
 
