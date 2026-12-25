@@ -117,27 +117,10 @@ AS
 			PRINT '-----------------------------------------------------------------------';
 			PRINT'Loading CRM tables'
 			PRINT '-----------------------------------------------------------------------';
-			
-			
-EXEC Bronze.load_Bronze;
-GO
-CREATE OR ALTER PROCEDURE Bronze.load_Bronze
-AS
-BEGIN
-	BEGIN TRY
 
-			PRINT '======================================================================';
-			PRINT 'Loading data into the Bronze layer...';
-			PRINT '======================================================================';
-
-			PRINT '-------------------------------------------------';
-			PRINT 'loading CRM tables';
-			PRINT '-------------------------------------------------';
-
-			PRINT '>> Truncating Table: Bronze.crm_cust_info';
-			TRUNCATE TABLE Bronze.crm_cust_info; --- To make the table empty before we start loading
-
-			PRINT '>> Loading data into Bronze.crm_cust_info from cust_info.csv';
+			PRINT '>> Truncating Table: bronze.crm_cust_info';
+			TRUNCATE TABLE bronze.crm_cust_info; --- To make the table empty before we start loading
+			PRINT '>> Loading data into bronze.crm_cust_info from cust_info.csv';
 			BULK INSERT Bronze.crm_cust_info
 			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\cust_info.csv'
 			WITH (
@@ -146,10 +129,7 @@ BEGIN
 				ROWTERMINATOR = '\n',
 				TABLOCK
 				);
-			SELECT COUNT (*) FROM Bronze.crm_cust_info; 
-
-
-			-- for prd_info
+		
 			PRINT '>> Truncating Table: Bronze.crm_Prd_info';
 			TRUNCATE TABLE Bronze.crm_prd_info;
 	
