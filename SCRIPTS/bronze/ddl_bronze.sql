@@ -129,10 +129,10 @@ AS
 				ROWTERMINATOR = '\n',
 				TABLOCK
 				);
-		
+
+
 			PRINT '>> Truncating Table: Bronze.crm_Prd_info';
 			TRUNCATE TABLE Bronze.crm_prd_info;
-	
 			PRINT '>> Loading data into Bronze.crm_prd_info from prd_info.csv';
 			BULK INSERT Bronze.crm_prd_info
 			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\prd_info.csv' 
@@ -142,13 +142,10 @@ AS
 				ROWTERMINATOR = '\n',
 				TABLOCK
 				);
-			SELECT COUNT (*) FROM Bronze.crm_prd_info;
-
-
-			-- for sales_info
+		
+		
 			PRINT '>> Truncating Table: Bronze.crm_sales_info';
 			TRUNCATE TABLE Bronze.crm_sales_info;
-
 			PRINT '>> Loading data into Bronze.crm_sales_info from sales_details.csv';
 			BULK INSERT Bronze.crm_sales_info
 			FROM 'C:\Users\USER\Documents\sql-data-warehouse-project\datasets\source_crm\sales_details.csv'
