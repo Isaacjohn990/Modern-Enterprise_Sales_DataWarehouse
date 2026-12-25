@@ -1,9 +1,9 @@
 /*
-=================================================================================
+
 DDL Scripts: Create Gold view
-=================================================================================
+
 Script Purpose: 
-This script creates views for the Gold layer in the data warehouse.  
+	This script creates views for the Gold layer in the data warehouse.  
 The Gold layer contains the final, refined dimension and fact tables 
 that form the (Star Schema) of the data warehouse.
 
@@ -11,7 +11,7 @@ Each view applies necessary transformations and combines data
 from the Silver layer to deliver clean, enriched, and business-ready datasets
 for analytics and reporting.
 
-===================================================================================
+
 */
 
 -- ===========================================================
@@ -45,7 +45,7 @@ GO
 
 	
 -- ===========================================================
--- Create Dimension: Gold.Product_dim
+-- Create Dimension: gold.dim_products
 -- ===========================================================
 IF OBJECT_ID ('gold.dim_products' , 'V') IS NOT NULL
   	DROP VIEW gold.dim_products;
