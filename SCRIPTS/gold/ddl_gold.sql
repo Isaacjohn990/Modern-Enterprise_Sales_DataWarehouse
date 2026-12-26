@@ -79,11 +79,11 @@ GO
 -- (Sales_order, shipping_date, due_date) - Dates
 -- (sales_amount, sales_quantity, sales_price) - Measures
 	
-IF OBJECT_ID ('gold.fact.sales', 'V') IS NOT NULL
-  DROP VIEW gold.fact.sales;
+IF OBJECT_ID ('gold.fact_sales', 'V') IS NOT NULL
+  DROP VIEW gold.fact_sales;
 GO
 
-CREATE VIEW gold.fact.sales AS
+CREATE VIEW gold.fact_sales AS
 SELECT 
 	sa.sls_ord_num 			AS order_number,
 	pr.Product_key			AS product_key,
@@ -97,7 +97,7 @@ SELECT
 FROM silver.crm_sales_details sa
 LEFT JOIN gold.dim_products pr    
 	ON	sa.sls_prd_key = pr.product_number
-LEFT JOIN gold.dim_customer cu
+LEFT JOIN gold.dim_customers cu
 	ON sa.sls_cust_id = cu.customer_id;
 GO
 
