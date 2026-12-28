@@ -51,7 +51,7 @@ Note: 60,398 s the number of orderline items in `fact_sales`. Quantity is 1 on a
 
 Built in Power BI on top of the Gold layer (`gold.fact_sales`, `gold.dim_customers`, `gold.dim_products`).
 
-![Sales Performance Dashboard] <img width="461" height="327" alt="Sales Performance dashboard" src="https://github.com/user-attachments/assets/916ed6a2-7aa3-419e-b066-35314efec5de" />
+<img width="461" height="327" alt="Sales Performance dashboard" src="https://github.com/user-attachments/assets/916ed6a2-7aa3-419e-b066-35314efec5de" />
 
 ### What the dashboard shows
 
