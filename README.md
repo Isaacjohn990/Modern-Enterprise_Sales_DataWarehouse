@@ -45,6 +45,34 @@ Note: 60,398 s the number of orderline items in `fact_sales`. Quantity is 1 on a
 | **Total Quantity Sold** | 60,423 |
 
 
+---
+
+## 📊 Sales Performance Dashboard
+
+Built in Power BI on top of the Gold layer (`gold.fact_sales`, `gold.dim_customers`, `gold.dim_products`).
+
+![Sales Performance Dashboard] <img width="461" height="327" alt="Sales Performance dashboard" src="https://github.com/user-attachments/assets/916ed6a2-7aa3-419e-b066-35314efec5de" />
+
+### What the dashboard shows
+
+- **Total Sales:** $29.36M
+- **Total Orders:** 60,398
+- **Total Customers:** 18,484
+- **Total Products:** 295
+- **Total Quantity Sold:** 60,423
+
+### Key insights
+- Bikes are the main revenue driver, contributing the majority of total sales.
+- The United States is the top country by sales, followed by Australia.
+- Sales trend shows strong growth in 2013, with a peak in monthly sales.
+- Top customers are identified by lifetime sales for retention and upsell targeting.
+
+### How it connects to the warehouse
+
+Power BI connects directly to the Gold views. No cleaning is done in Power BI.
+All deduplication, key standardization, sales recalculation, and SCD handling happens in Silver and Gold, so the dashboard stays fast and consistent.
+
+
 ## 📂 Source Data Profile - What I Actually Found
 
 I profiled all 6 source files before building. Total raw data: **79,289 CRM rows + 37,005 ERP rows.**
